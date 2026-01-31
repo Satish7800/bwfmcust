@@ -1,0 +1,17 @@
+<button *ngIf="type==='r'" (click)="clicked.emit()" mat-raised-button [color]="getCol">
+  <div fxLayoutAlign="center center">
+    <mat-icon *ngIf="icon">{{icon}}</mat-icon> <span style="margin-left: .25rem;">{{txt}}</span>
+  </div>
+</button>
+
+<button *ngIf="type==='s'" (click)="clicked.emit()" mat-stroked-button [color]="getCol">
+  <div fxLayoutAlign="center center">
+    <mat-icon *ngIf="icon">{{icon}}</mat-icon> <span style="margin-left: .25rem;">{{txt}}</span>
+  </div>
+</button>
+
+<button *ngIf="type==='i'" (click)="clicked.emit()" mat-icon-button [color]="getCol">
+  <div fxLayoutAlign="center center">
+    <mat-icon *ngIf="icon">{{icon}}</mat-icon> <span style="margin-left: .25rem;">{{txt}}</span>
+  </div>
+</button>

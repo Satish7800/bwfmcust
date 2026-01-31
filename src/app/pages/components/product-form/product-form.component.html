@@ -1,0 +1,73 @@
+<mat-card >
+  <form [formGroup]="bwfm.FrmSvc.theForm">
+    <mat-card-header>
+      <mat-card-title-group >
+        <div fxLayout="row">
+          <mat-icon class="icon-ppca-header">qr_code</mat-icon>
+        </div>
+        <div>
+          <mat-card-title>Register Product</mat-card-title>
+          <mat-card-subtitle>Register your product</mat-card-subtitle>
+        </div>
+      </mat-card-title-group>
+      <div fxFlex></div>
+    </mat-card-header>
+    <mat-divider style="margin-top:.5rem;"></mat-divider>
+    <mat-card-content>
+      <div style="padding-top: 2rem;"fxLayout="row wrap" fxLayoutGap="16px grid">
+        <mat-form-field fxFlex="25"><mat-label>Place</mat-label>
+          <mat-select formControlName="place">
+            <mat-option *ngFor="let pFamily of pdSvc.places" [value]="pFamily">{{pFamily.placeName}}</mat-option>
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field fxFlex="25"><mat-label>Product Family</mat-label>
+          <mat-select formControlName="productFamily" (selectionChange)="filterPNames()">
+            <mat-option *ngFor="let pFamily of appData.productFamilies" [value]="pFamily">{{pFamily.description}}</mat-option>
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field fxFlex="25"><mat-label>Product Name</mat-label>
+          <mat-select formControlName="productName" (selectionChange)="getPartsAndModels()">
+            <mat-option *ngFor="let pName of filteredPNames" [value]="pName">{{pName.description}}</mat-option>
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field fxFlex="25"><mat-label>Brand</mat-label>
+          <mat-select formControlName="brand">
+            <mat-option *ngFor="let brnd of appData.brands" [value]="brnd">{{brnd.description}}</mat-option>
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field fxFlex="25"><mat-label>Product</mat-label> <!--this is part-->
+          <mat-select formControlName="part" >
+            <mat-option *ngFor="let onePart of appData.parts" [value]="onePart">{{onePart.name}}</mat-option>
+          </mat-select>
+          <!-- <input matInput formControlName="product"> -->
+        </mat-form-field>
+        <mat-form-field fxFlex="25"><mat-label>Model</mat-label>
+          <mat-select formControlName="model" >
+            <mat-option *ngFor="let oneModel of appData.models" [value]="oneModel">{{oneModel.name}}</mat-option>
+          </mat-select>
+          <!-- <input matInput formControlName="modelNumber"> -->
+        </mat-form-field>
+        <mat-form-field fxFlex="25"><mat-label>Serial No (IMEI/MEID)</mat-label>
+          <input matInput formControlName="serialNo">
+        </mat-form-field>
+        <div fxFlex="25">
+          <input style="display: none" (change)="onFileChanged($event)" #fileInput  type="file" />
+          <button mat-raised-button color="primary" (click)="fileInput.click();">Upload Product Image</button>
+        </div>
+      </div>
+      <div *ngIf="uploadedImage">
+        <img width="200" [src]="uploadedImage.s3Url" alt="Uploaded Image" />
+      </div>
+      </mat-card-content>
+      <mat-card-actions align="start">
+        <div fxLayout="row">
+          <button (click)="saveOrUpdate()" mat-raised-button color="primary">
+            <div fxLayoutAlign="center center">
+              <mat-icon>save</mat-icon> REGISTER PRODUCT
+            </div>
+          </button>
+          <button (click)="calcelOp()"  mat-stroked-button >CANCEL</button>
+        </div>
+      </mat-card-actions>
+    </form>
+</mat-card>

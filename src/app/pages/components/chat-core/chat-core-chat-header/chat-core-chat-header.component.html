@@ -1,0 +1,41 @@
+<div *ngIf="!user" class="chat-user-card-header">
+    <div class="flex justify-content-start align-content-center">
+        <div>
+            <p-avatar size="large" *ngIf="!user?.profilePic" label="" shape="circle"></p-avatar>
+        </div>
+        <div style="margin-left: .5rem;">
+            <div class="title">Select User</div>
+            <div class="sub-title">Click on the user to select to chat</div>
+        </div>
+    </div>
+</div>
+<div *ngIf="user" class="chat-user-card-header">
+    <div fxLayout="row" fxLayoutAlign="space-between center" >
+        <div class="flex justify-content-start align-content-center">
+            <div>
+                <p-avatar *ngIf="!user?.profilePic" label="{{initials}}" shape="circle"></p-avatar>
+                <p-avatar size="large" *ngIf="user?.profilePic" [image]="user?.profilePic" shape="circle"></p-avatar>  
+            </div>
+            <div style="margin-left: .5rem;">
+                <div class="title">
+                    <div class="flex justify-content-between">
+                        <span class="mr-2">{{user?.firstName}} {{user?.lastName}}</span>
+                    </div>
+                </div>
+                <div class="sub-title">
+                    <span>#{{user?.id}}</span>
+                    <span>{{user?.mapProfileIdLabel}}</span>
+                </div>
+            </div>
+        </div>
+        <div>
+            <button mat-raised-button color="primary" (click)="refresh()">
+                <div fxLayoutAlign="center center"><mat-icon>refresh</mat-icon> Send</div>
+            </button>
+            <!-- <button mat-raised-button color="primary" (click)="deleteChat()">
+                <div fxLayoutAlign="center center"><mat-icon>send</mat-icon> Send</div>
+            </button> -->
+        </div>
+    </div>
+</div>
+<p-divider></p-divider>

@@ -1,0 +1,43 @@
+{
+  "files.exclude": {
+    // "**/dist": true,
+    "**/node_modules": true,
+    // "**/tsconfig*": true,
+    // "**/tslint*": true,
+    "**/e2e": true,
+    "**/*.spec.ts": true,
+    "**/*.ex": true,
+    // "**/*.sh": true,
+    // "**/favicon.ico": true,
+    // "**/README.md": true,
+    "**/*karma.conf.js": true,
+    "**/test.ts": true,
+    "**/app/**/*.scss": true,
+    // "**/package-lock*": true,
+    "**/.editorconfig": true,
+    "**/browserslist": true,
+    // "**/polyfills.ts": true,
+    // "**/main.ts": true,
+    "**/.browserslistrc": true,
+    "**/aptbooking": true,
+    "**/engineerportal": true,
+    "**/launcher": true,
+    "**/mobilesim": true,
+    "**/operationportal": true,
+    // "**/bwfm-workspace": true,
+    "**/python": true,
+    "**/tools": true,
+    "**/customerportal": true,
+    "**/masterportal": true,
+    "**/usermgr": true,
+    // "**/bwfmadmin": true,
+    "**/bwfm-documentation": true,
+    "**/bwms-keystone": true,
+    "**/bwfmlib": true,
+    "**/poc": true,
+    "**/temp": true
+  },
+  "workbench.colorCustomizations": {
+    "titleBar.activeBackground": "#ffd900" // Change this color!
+  }
+}

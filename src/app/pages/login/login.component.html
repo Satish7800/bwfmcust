@@ -1,0 +1,52 @@
+<div class="bg-2 full-h-bg">
+	<div class="login-box">
+		<div fxLayout="column">
+			<div fxFlexAlign="center">
+				<img
+					src="https://storage.cloud.google.com/bucket-asia-bwfm-file-store/assets/current-logo/logo-v1.png"
+					alt="Cognify Solutions Logo"
+					width="64" />
+			</div>
+			<mat-card>
+				<mat-card-content>
+					<h1 class="login-box-title">Customer <strong>Login</strong></h1>
+					<div *ngIf="errMsg" class="err-msg">{{ errMsg }}</div>
+					<form [formGroup]="bwfm.FrmSvc.theForm" (ngSubmit)="onSubmit()">
+						<div fxLayout="column">
+							<mat-form-field class="full-width">
+								<mat-label>Email Or Phone</mat-label>
+								<input matInput formControlName="userid" placeholder="Email or Phone" name="userid" />
+							</mat-form-field>
+							<mat-form-field class="full-width">
+								<mat-label>Password</mat-label>
+								<input type="password" matInput formControlName="password" placeholder="Password" name="password" />
+							</mat-form-field>
+							<div fxLayoutAlign="space-between center">
+								<section class="example-section">
+									<mat-checkbox formControlName="remember" class="example-margin">Remember me</mat-checkbox>
+								</section>
+								<a routerLink="/forgot-password">Forgot Password?</a>
+							</div>
+							<div></div>
+							<div class="mt25">
+								<button mat-raised-button class="full-width" color="primary">LOGIN</button>
+							</div>
+							<div fxFlexAlign="center" class="mt10"><span>- OR -</span></div>
+							<div fxFlexAlign="center" class="mt10"><span>Sign In With</span></div>
+							<div class="mt10" fxLayout="row" fxFlexAlign="center" fxLayoutAlign="space-between">
+								<button (click)="todo()" mat-raised-button color="primary">Google</button>
+								<button (click)="todo()" mat-raised-button color="primary" class="ml5">Facebook</button>
+							</div>
+							<div fxFlexAlign="center" class="mt25">
+								<span>Don't have Account ? <a routerLink="/register">Sign Up</a></span>
+							</div>
+						</div>
+					</form>
+				</mat-card-content>
+			</mat-card>
+			<div class="mt25">
+				<small class="txt-mute">Cognify Solutions, All Rights Reserved © 2021-2022</small>
+			</div>
+		</div>
+	</div>
+</div>

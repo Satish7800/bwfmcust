@@ -1,0 +1,60 @@
+<mat-card>
+	<mat-card-header>
+		<mat-card-title-group>
+			<mat-card-title>My Products</mat-card-title>
+			<mat-card-subtitle>List of the registered products</mat-card-subtitle>
+		</mat-card-title-group>
+		<div fxFlex></div>
+		<div fxLayoutAlign="center center">
+			<button (click)="showNewProd()" mat-raised-button color="primary">
+				<div fxLayoutAlign="center center"><mat-icon>add_circle_outline</mat-icon> REGSTER PRODUCT</div>
+			</button>
+		</div>
+	</mat-card-header>
+	<mat-card-content> </mat-card-content>
+</mat-card>
+
+<div style="margin-top: 16px" *ngIf="!showAddPanel">
+	<div fxLayout="row wrap" fxLayoutGap="16px grid">
+		<div fxFlex="33%" *ngFor="let custProd of prodSvc.custProds">
+			<mat-card>
+				<mat-card-header>
+					<mat-card-title-group>
+						<mat-card-title>{{ custProd.productIdLabel }}</mat-card-title>
+						<mat-card-subtitle>{{ custProd.modelIdLabel }}</mat-card-subtitle>
+					</mat-card-title-group>
+					<div fxFlex></div>
+					<div fxLayoutAlign="center center">
+						<div>
+							<!-- <img width="48" height="48" [src]="prodSvc.getProdById(custProd.productId).imageUrl" [alt]="custProd.productIdLabel"> -->
+						</div>
+					</div>
+				</mat-card-header>
+				<mat-divider style="margin-top: 0.5rem"></mat-divider>
+				<mat-card-content>
+					<div style="padding-top: 2rem">
+						<app-item-product
+							[item]="custProd"
+							(raiseClaimProd)="raiseWarrantyClaim($event)"
+							(raiseClaimPart)="raiseWarrantyClaim($event, true)"></app-item-product>
+					</div>
+				</mat-card-content>
+				<mat-card-actions>
+					<div fxLayout="row" fxLayoutAlign="space-between center">
+						<app-img-btn
+							*ngIf="!custProd.isReturned"
+							txt="New Service Request"
+							icon="add"
+							(clicked)="newSrvReq(custProd)"></app-img-btn>
+						<!-- <app-img-btn txt="DELETE" style="margin-left: 1rem;" col="w" icon="delete" (clicked)="deleteProd(custProd)"></app-img-btn> -->
+					</div>
+				</mat-card-actions>
+			</mat-card>
+		</div>
+	</div>
+</div>
+
+<div style="margin-top: 16px" *ngIf="showAddPanel || !prodSvc.hasProducts">
+	<!-- <app-product-form #cForm (evtDone)="onDone($event)" (evtCancel)="onCancel()"></app-product-form> -->
+	<app-product-form-new #cForm (evtDone)="onDone($event)" (evtCancel)="onCancel()"></app-product-form-new>
+</div>

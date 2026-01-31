@@ -1,0 +1,38 @@
+<mat-card>
+  <form [formGroup]="bwfm.FrmSvc.theForm">
+    <mat-card-header>
+      <mat-card-title-group >
+        <div fxLayout="row">
+          <mat-icon class="icon-ppca-header">business</mat-icon>
+        </div>
+        <div *ngIf="pModel">
+          <mat-card-title>Place</mat-card-title>
+          <mat-card-subtitle>Create place e.g. Home, Office, Factory, Warehouse</mat-card-subtitle>
+        </div>
+      </mat-card-title-group>
+      <div fxFlex></div>
+      <div>
+        <h1><span *ngIf="isUpdate">Edit</span><span *ngIf="!isUpdate">Add</span> Place</h1>
+      </div>
+    </mat-card-header>
+    <mat-divider style="margin-top:.5rem;"></mat-divider>
+    <mat-card-content>
+      <div style="padding-top: 2rem;" fxLayout="row wrap" fxLayoutGap="16px grid">
+        <mat-form-field fxFlex="50%">
+          <mat-label>Place Name</mat-label><input matInput formControlName="placeName">
+        </mat-form-field>
+        <mat-form-field fxFlex="50%">
+          <mat-label>Description</mat-label><input matInput formControlName="description">
+        </mat-form-field>
+      </div>
+    </mat-card-content>
+    <mat-card-actions align="end">
+      <button (click)="saveOrUpdate()" mat-raised-button color="primary">
+        <div fxLayoutAlign="center center">
+          <mat-icon>save</mat-icon> SAVE
+        </div>
+      </button>
+      <button mat-stroked-button (click)="calcelOp()">CANCEL</button>
+    </mat-card-actions>
+  </form>
+</mat-card>

@@ -1,0 +1,34 @@
+<!-- <div class="chat-user-card-header">
+    <div class="flex justify-content-start align-content-center">
+        <div>
+        </div>
+        <div style="margin-left: .5rem;">
+            <div class="title">{{title}}</div>
+            <div class="sub-title">{{sub}}</div>
+        </div>
+    </div>
+</div> -->
+
+<div class="chat-container" #content style="height: 37rem">
+    <div *ngFor="let msg of msgList" class="chat-line">
+        <div class="chat-bubble" [ngClass]="{'right': msg.fromId===myId, 'left': msg.fromId!==myId}">
+            <div class="message">{{msg.body}}</div>
+            <div class="message-detail" style="float:right">
+              <span>{{msg.sentAt | date: 'H:mm a'}}</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="send-area">
+    <div fxLayout="row">
+        <div fxFlex="91%" >
+            <input class="txt-itm" placeholder="Type and send" type="text" (keyup.enter)="sendMsg()" [(ngModel)]="txtMsg" />
+        </div>
+        <div>
+            <button mat-raised-button color="primary" (click)="sendMsg()">
+                <div fxLayoutAlign="center center"><mat-icon>send</mat-icon> Send</div>
+            </button>
+        </div>
+    </div>
+</div>

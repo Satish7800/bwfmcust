@@ -1,0 +1,148 @@
+$colors: (
+  primary: $col-p,
+  secondary: #32db64,
+  danger: #f53d3d,
+  light: #f4f4f4,
+  dark: #222,
+);
+
+$chat: (
+  footer: white,
+  input: #f6f8fa,
+  input-border: #999999,
+  hl: $col-hl,
+  active: $col-hl,
+);
+
+$chat-bubble: (
+  background-left: #e5e5ea,
+  font-left: black,
+  font-right: white,
+  background-right: map-get($colors, primary),
+);
+
+.send-area {
+  background-color: #eee;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  .txt-itm {
+  }
+}
+
+.txt-itm {
+  padding: 0.75rem 1rem !important;
+  width: 96%;
+  border: 0;
+  &:focus-visible {
+    border: 0;
+    outline: -webkit-focus-ring-color auto 0px;
+  }
+}
+
+.chat-user-card {
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  margin-top: 0.25rem;
+  .title {
+    // font-size: 1rem;
+    font-weight: 900;
+  }
+  .sub-title {
+  }
+  &:hover {
+    background-color: map-get($chat, hl);
+    border-radius: 0.5rem;
+  }
+  &.active {
+    background-color: map-get($chat, active);
+    border-radius: 0.5rem;
+    color: white;
+  }
+}
+
+.chat-user-card-header {
+  padding: 0.25rem 0.5rem;
+  .title {
+    width: 100%;
+    font-size: 1rem;
+    font-weight: 900;
+    color: $col-p;
+  }
+  .sub-title {
+  }
+}
+.chat-page {
+  height: 43rem;
+}
+
+.chat-container {
+  // height: calc(100vh - 18rem);
+  overflow-y: scroll;
+  display: block;
+  .chat-line {
+    margin: 0 !important;
+    padding: 0 !important;
+    clear: both;
+    .message {
+      font-size: medium;
+      word-wrap: break-word;
+      white-space: pre-wrap;
+    }
+
+    .message-detail {
+      white-space: nowrap;
+      font-size: 12px;
+      padding-top: 5px;
+    }
+
+    .chat-bubble {
+      border-radius: 5px;
+      display: inline-block;
+      position: relative;
+      padding: 8px;
+      margin: 8px 12px;
+      max-width: 80%;
+
+      &:before {
+        content: '\00a0';
+        display: block;
+        height: 13px;
+        width: 9px;
+        position: absolute;
+        bottom: -0.5px;
+      }
+
+      &.left {
+        background-color: map-get($chat-bubble, background-left);
+        color: map-get($chat-bubble, font-left);
+        float: left;
+      }
+
+      &.right {
+        background-color: map-get($chat-bubble, background-right);
+        color: map-get($chat-bubble, font-right);
+        float: right;
+      }
+
+      &.left {
+        &:before {
+          background-color: map-get($chat-bubble, background-left);
+          left: -4px;
+          border-bottom-right-radius: 100%;
+          border-top-left-radius: 50%;
+          -webkit-transform: rotate(70deg) skew(5deg);
+        }
+      }
+
+      &.right {
+        &:before {
+          background-color: map-get($chat-bubble, background-right);
+          right: -4px;
+          border-bottom-left-radius: 50%;
+          border-top-right-radius: 100%;
+          -webkit-transform: rotate(118deg) skew(-5deg);
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,116 @@
+
+<div fxLayout="row wrap" fxLayoutGap="16px grid">
+  <div fxFlex="50%" fxFlex.lt-md="100%" fxFlex.lt-sm="100%">
+    <mat-card class="my-card-1">
+      <mat-card-content>
+          <div fxLayout="row" fxLayoutAlign="space-between center">
+            <div fxFlex="50%" style="text-align: center;">
+              <h2>Open Requests</h2>
+              <h3>{{srvReqData.countOpenReq}}</h3>
+              <button routerLink="/home/service" mat-button>SHOW ALL</button>
+            </div>
+            <div fxFlex="50%" style="text-align: center;">
+              <h2>Closed Requests</h2>
+              <h3>{{srvReqData.countClosedReq}}</h3>
+              <button routerLink="/home/service-history" mat-button>SHOW ALL</button>
+            </div>
+          </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+  <div fxFlex="25%"  fxFlex.lt-md="50%" fxFlex.lt-sm="100%">
+    <mat-card class="my-card-1">
+      <mat-card-content>
+        <div style="text-align: center;">
+          <h2>Products</h2>
+          <h4>{{prodSvc.prodCount}}</h4>
+          <button routerLink="/home/my-products" mat-button>SHOW ALL</button>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+  <div fxFlex="25%"  fxFlex.lt-md="50%" fxFlex.lt-sm="100%">
+    <mat-card class="my-card-1">
+      <mat-card-content>
+        <div style="text-align: center;">
+          <h2>Places</h2>
+          <h4>3</h4>
+          <button routerLink="/home/places" mat-button>SHOW ALL</button>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
+
+<!-- heading -->
+<mat-card  style="margin-top: 16px;">
+  <mat-card-header>
+    <mat-card-title-group >
+      <mat-card-title>Support Options</mat-card-title>
+      <mat-card-subtitle>Choose support option as per your choice</mat-card-subtitle>
+    </mat-card-title-group>
+  </mat-card-header>
+</mat-card>
+
+
+<!-- row 2 -->
+<div style="margin-top: 16px;">
+  <div  fxLayout="row wrap" fxLayoutGap="16px grid">
+    <div fxFlex="25%" fxFlex.lt-md="50%" fxFlex.lt-sm="100%">
+      <mat-card class="my-card" routerLink="/home/speak">
+        <mat-icon class="icon-ppca">mic_none</mat-icon>
+        <mat-card-content>
+          <h2>Speak to resolve</h2>
+          <p>Tell us your problem</p>
+        </mat-card-content>
+      </mat-card>
+    </div>
+    <div fxFlex="25%" fxFlex.lt-md="50%" fxFlex.lt-sm="100%">
+      <a class="plain-a" target="_blank" href="https://wa.me/{{appSvc.WhatsAppNumber}}/?text=HelloSantosh">
+        <mat-card  class="my-card" >
+          <mat-icon style="color: green;">whatsapp</mat-icon>
+          <mat-card-content>
+            <h2>WhatsApp</h2>
+            <p>Send Whatsapp message</p>
+          </mat-card-content>
+        </mat-card>
+      </a>
+    </div>
+    <div fxFlex="25%" fxFlex.lt-md="50%" fxFlex.lt-sm="100%">
+      <mat-card class="my-card">
+        <mat-icon  style="color: gray;">headset_mic</mat-icon>
+        <mat-card-content>
+          <h2>Telephone</h2>
+          <p>Talk to the customer care</p>
+        </mat-card-content>
+      </mat-card>
+    </div>
+    <div fxFlex="25%" fxFlex.lt-md="50%" fxFlex.lt-sm="100%">
+      <mat-card class="my-card" (click)="chatWithSupport()">
+        <mat-icon  style="color: rgb(50, 119, 248);">question_answer</mat-icon>
+        <mat-card-content>
+          <h2>Chat</h2>
+          <p>Chat with customer support</p>
+        </mat-card-content>
+      </mat-card>
+    </div>
+    <div fxFlex="25%" fxFlex.lt-md="50%" fxFlex.lt-sm="100%">
+      <mat-card class="my-card">
+        <mat-icon  style="color: orange;">mark_email_unread</mat-icon>
+        <mat-card-content>
+          <h2>Email</h2>
+          <p>Email to customer care</p>
+        </mat-card-content>
+      </mat-card>
+    </div>
+    <div fxFlex="50%" fxFlex.lt-md="50%" fxFlex.lt-sm="100%">
+      <mat-card class="my-card">
+        <mat-icon style="color: rgb(39, 145, 187);">record_voice_over</mat-icon>
+        <mat-card-content>
+          <h2>Escalate</h2>
+          <p>Raise your concern to the top management</p>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</div>

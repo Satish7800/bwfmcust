@@ -1,0 +1,19 @@
+<div fxLayout="row wrap" fxLayoutGap="16px grid">
+  <div fxFlex="50%">
+    <mat-card>
+      <mat-card-title>Speak to resolve</mat-card-title>
+      <mat-card-subtitle>
+        <span *ngIf="!isRecording">Click Start to start recording</span>
+        <span *ngIf="isRecording">Speak something</span>
+      </mat-card-subtitle>
+      <p>Command: {{service.text}}</p>
+      <mat-card-actions align="end">
+        <!-- <mat-progress-bar *ngIf="isRecording" mode="indeterminate"></mat-progress-bar>
+        <span color="warn" *ngIf="isRecording">Listening</span> -->
+        <button mat-raised-button *ngIf="!isRecording" color="warn" (click)="startService()">Listen</button>
+        <button mat-raised-button *ngIf="isRecording" color="primary" (click)="stopService()">Stop Listening</button>
+        <button mat-raised-button *ngIf="isRecording" color="primary" (click)="clearText()">Clear</button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+</div>

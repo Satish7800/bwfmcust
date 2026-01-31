@@ -1,0 +1,76 @@
+<mat-card>
+    <mat-card-header>
+      <mat-card-title-group >
+        <mat-card-title>Contact List</mat-card-title>
+        <mat-card-subtitle>List of Contact</mat-card-subtitle>
+      </mat-card-title-group>
+      <div fxFlex></div>
+    </mat-card-header>
+    <mat-card-content>
+    </mat-card-content>
+</mat-card>
+
+<div style="margin-top: 16px;" *ngIf="!showAddPanel">
+  <div fxLayout="row wrap" fxLayoutGap="16px grid">
+    <div fxFlex="50%" *ngFor="let pItem of pdSvc.personPlaces">
+      <mat-card >
+        <mat-card-header>
+          <mat-card-title-group >
+            <div fxLayout="row">
+              <mat-icon class="icon-ppca-header">business</mat-icon>
+            </div>
+            <div>
+              <mat-card-title>{{pItem.placeName}}</mat-card-title>
+              <mat-card-subtitle>{{pItem.placeIdLabel}}</mat-card-subtitle>
+            </div>
+          </mat-card-title-group>
+          <div fxFlex></div>
+          <div fxLayoutAlign="center center">
+            <button (click)="showNewContact(pItem)" mat-stroked-button color="primary">
+              <div fxLayoutAlign="center center">
+                <mat-icon>add_circle_outline</mat-icon> ADD NEW
+              </div>
+            </button>
+          </div>
+        </mat-card-header>
+        <mat-divider style="margin-top: .5rem;"></mat-divider>
+        <mat-card-content>
+          <div *ngFor="let cItem of pdSvc.getContactsByPlaceId(pItem.placeId)">
+            <div class="box-tb-1">
+              <div class="box-tb-2">
+                <div fxLayout="row" fxLayoutAlign="space-between center" >
+                  <div fxLayout="row">
+                    <div fxLayoutAlign="center center">
+                      <mat-icon class="icon-ppca">location_on</mat-icon>
+                    </div>
+                    <div fxLayoutAlign="start center">
+                      <app-item-contact [item]="cItem"></app-item-contact>
+                    </div>
+                  </div>
+                  <div>
+                    <div fxLayout="row">
+                      <button (click)="showEditContact(pItem,cItem)" mat-stroked-button *ngIf="pdSvc.hasAddress(pItem.placeId)" color="primary">
+                        <div fxLayoutAlign="center center">
+                          <mat-icon>edit</mat-icon> Edit
+                        </div>
+                      </button>
+                      <button (click)="deleteContact(cItem)" *ngIf="pdSvc.hasAddress(pItem.placeId)" style="margin-left: .5rem;" mat-icon-button color="warn">
+                        <mat-icon>delete</mat-icon>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</div>
+
+<div style="margin-top: 16px;" *ngIf="showAddPanel">
+  <app-contact-form #cForm (evtDone)="onDone($event)" (evtCancel)="onCancel()"></app-contact-form>
+</div>
+
+

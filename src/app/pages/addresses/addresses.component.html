@@ -1,0 +1,118 @@
+<mat-card>
+    <mat-card-header>
+      <mat-card-title-group >
+        <mat-card-title>Address List</mat-card-title>
+        <mat-card-subtitle>List of Address</mat-card-subtitle>
+      </mat-card-title-group>
+      <div fxFlex></div>
+    </mat-card-header>
+    <mat-card-content>
+    </mat-card-content>
+</mat-card>
+
+
+<!-- view address list -->
+<div style="margin-top: 16px;" *ngIf="!showAddPanel">
+  <div fxLayout="row wrap" fxLayoutGap="16px grid">
+    <div fxFlex="50%" *ngFor="let pItem of pdSvc.personPlaces">
+      <mat-card >
+        <mat-card-header>
+          <div fxLayout="row">
+            <mat-icon class="icon-ppca-header">business</mat-icon>
+          </div>
+          <div>
+            <mat-card-title>{{pItem.placeName}}</mat-card-title>
+            <mat-card-subtitle>{{pItem.placeIdLabel}}</mat-card-subtitle>
+          </div>
+        </mat-card-header>
+        <mat-divider style="margin-top: .5rem;"></mat-divider>
+        <mat-card-content>
+          <div class="box-tb-1">
+            <div class="box-tb-2">
+              <div fxLayout="row" fxLayoutAlign="space-between center" >
+                <div fxLayout="row">
+                  <div fxLayoutAlign="center center">
+                    <mat-icon class="icon-ppca">location_on</mat-icon>
+                  </div>
+                  <div fxLayoutAlign="start center">
+                    <div *ngIf="!pdSvc.hasAddress(pItem.placeId)">
+                      No Address
+                    </div>
+                    <div *ngFor="let aItem of pdSvc.getAddressByPlaceId(pItem.placeId)">
+                      <app-item-address [item]="aItem"></app-item-address>
+                      <!-- <div>
+                        <div class="my-row"><strong>{{aItem.name }}</strong></div>
+                        <div class="my-row"><span>Address:{{aItem.address }}</span></div>
+                        <div class="my-row"><span class="my-label">City: </span>{{aItem.city }}</div>
+                        <div class="my-row"><span class="my-label">State: </span>{{aItem.state }}</div>
+                      </div> -->
+                    </div>
+                  </div>
+                </div>
+                <div fxLayout="row">
+                  <button mat-stroked-button (click)="showAddAddress(pItem)" *ngIf="!pdSvc.hasAddress(pItem.placeId)" color="primary">
+                    <div fxLayoutAlign="center center">
+                      <mat-icon>add_circle_outline</mat-icon> Add Address
+                    </div>
+                  </button>
+                  <button mat-stroked-button (click)="showEditAddress(pItem)" *ngIf="pdSvc.hasAddress(pItem.placeId)" color="primary">
+                    <div fxLayoutAlign="center center">
+                      <mat-icon>edit</mat-icon> Edit
+                    </div>
+                  </button>
+                  <button (click)="deleteAddress(pItem)" *ngIf="pdSvc.hasAddress(pItem.placeId)" style="margin-left: .5rem;" mat-icon-button color="warn">
+                    <mat-icon>delete</mat-icon>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</div>
+<!-- view address list ends-->
+
+<!-- add edit form -->
+<div style="margin-top: 16px;" *ngIf="showAddPanel">
+  <app-address-form #aForm (evtDone)="onDone($event)" (evtCancel)="onCancel()"></app-address-form>
+  <!-- <mat-card>
+    <form [formGroup]="bwfm.FrmSvc.theForm" (ngSubmit)="onSubmit()">
+      <mat-card-content>
+        <div fxLayout="row wrap" fxLayoutGap="16px grid">
+          <mat-form-field fxFlex="25%"><mat-label>Name</mat-label><input  matInput formControlName="name"></mat-form-field>
+          <mat-form-field fxFlex="25%"><mat-label>Address Line1</mat-label><input  matInput formControlName="addressLine1"></mat-form-field>
+          <mat-form-field fxFlex="25%"><mat-label>Address Line2</mat-label><input  matInput formControlName="addressLine2"></mat-form-field>
+          <mat-form-field fxFlex="25%"><mat-label>Note</mat-label><input  matInput formControlName="note"></mat-form-field>
+          <mat-form-field fxFlex="25%"><mat-label>Country</mat-label>
+            <mat-select formControlName="country">
+              <mat-option *ngFor="let country of appData.countries" [value]="country">{{country.name}}</mat-option>
+            </mat-select>
+          </mat-form-field>
+          <mat-form-field fxFlex="25%"><mat-label>State</mat-label>
+            <mat-select formControlName="state">
+              <mat-option *ngFor="let state of appData.allStates" [value]="state">{{state.name}}</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field fxFlex="25%"><mat-label>City</mat-label>
+            <input  matInput formControlName="city">
+          </mat-form-field>
+          <mat-form-field fxFlex="25%"><mat-label>Zippost</mat-label><input  matInput formControlName="zippost"></mat-form-field>
+          </div>
+      </mat-card-content>
+      <mat-card-actions align="start">
+        <div fxLayout="row">
+          <button mat-raised-button color="primary">
+            <div fxLayoutAlign="center center">
+              <mat-icon>save</mat-icon> SAVE
+            </div>
+          </button>
+          <button mat-stroked-button (click)="showAddPanel=false" >CANCEL</button>
+        </div>
+      </mat-card-actions>
+    </form>
+  </mat-card> -->
+</div>
+<!-- add edit form ends -->

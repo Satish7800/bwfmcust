@@ -1,0 +1,39 @@
+<mat-card>
+  <mat-card-header>
+    <mat-card-title-group >
+      <mat-card-title>Service History</mat-card-title>
+        <mat-card-subtitle>My service history</mat-card-subtitle>
+    </mat-card-title-group>
+    <div fxFlex></div>
+    <div fxLayoutAlign="center center">
+      <!-- <button (click)="showAddNewReq()" mat-raised-button color="primary">
+        <div fxLayoutAlign="center center">
+          <mat-icon>add_circle_outline</mat-icon> NEW SERVICE REQUEST
+        </div>
+      </button> -->
+    </div>
+  </mat-card-header>
+  <mat-card-content>
+  </mat-card-content>
+</mat-card>
+
+<div style="margin-top: 16px;" *ngIf="!showAddPanel">
+<div *ngIf="!srvReqData.hasClosedReqs">
+  <mat-card>No Open Service Requests</mat-card>
+</div>
+<!-- <pre>{{srvReqData.closedReqs|json}}</pre> -->
+<div *ngIf="srvReqData.hasClosedReqs" fxLayout="row wrap" fxLayoutGap="16px grid">
+  <div fxFlex="100%" *ngFor="let reqItem of srvReqData.closedReqs">
+    <mat-card>
+      <mat-card-content>
+        <app-item-srv-req [showTaskToEngg]="false" [item]="reqItem"></app-item-srv-req>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
+</div>
+
+<div style="margin-top: 16px;" *ngIf="showAddPanel">
+</div>
+
+

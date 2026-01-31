@@ -1,0 +1,76 @@
+<h1 mat-dialog-title>New Service Request</h1>
+<div mat-dialog-content>
+  <div fxLayout="column">
+    <div fxFlex="100%">
+      <!-- <mat-card>
+        <div fxLayout="row wrap" fxLayoutGap=".25rem grid">
+          <div fxFlex="10%"><span class="my-label">Place</span></div>
+          <div fxFlex="40%">{{data.nrModel.placeIdLabel}}</div>
+          <div fxFlex="10%"><span class="my-label">Product</span></div>
+          <div fxFlex="40%">{{data.nrModel.productIdLabel}}</div>
+          <div fxFlex="10%"><span class="my-label">Model</span></div>
+          <div fxFlex="40%">{{data.nrModel.modelIdLabel}}</div>
+          <div fxFlex="10%"><span class="my-label">Serial</span></div>
+          <div fxFlex="40%">{{data.nrModel.serialNo}}</div>
+        </div>
+      </mat-card> -->
+    </div>
+    <div fxFlex="100%">
+      <mat-card>
+        <form [formGroup]="bwfm.FrmSvc.theForm">
+          <div>
+            <div fxLayout="row" fxLayoutAlign="start center">
+              <mat-form-field>
+                <mat-label>Request Type</mat-label>
+                <mat-select formControlName="reqTpl">
+                  <mat-option *ngFor="let reqT of appData.reqTpls" [value]="reqT">{{reqT.idAlias}}</mat-option>
+                </mat-select>
+              </mat-form-field>
+
+              <div style="margin-left: 1rem;">
+                <app-speech-to-text #speech></app-speech-to-text>
+              </div>
+            </div>
+
+            <div *ngIf="speech.isRecording">
+              <div style="font-size: .7rem; color: gray;">You Said : <span>{{speech.tempText}}</span></div>
+              <div class="alert-box" *ngIf="speech.recogText">{{speech.recogText}}
+                <span class="mini-btn" mat-stroked-button (click)="acceptText()">Accept</span>
+                <span class="mini-btn" mat-stroked-button (click)="clearText()">Clear</span>
+              </div>
+            </div>
+            <div >
+              <span class="my-label">Request Description</span>
+              <textarea formControlName="descr" class="my-txtArea" rows="3" matInput></textarea>
+            </div>
+            <!-- <div>
+              <div *ngIf="uploadedImages.length" style="display: flex;">
+                <div *ngFor="let ong1 of uploadedImages">
+                  <img width="100" [src]="ong1.s3Url" />
+                </div>
+              </div>
+            </div> -->
+          </div>
+        </form>
+      </mat-card>
+    </div>
+  </div>
+</div>
+<div mat-dialog-actions>
+  <div style="width: 100%;">
+    <div class="my-modal-footer">
+      <div style="margin-left: 1rem;">
+        <div *ngIf="inProgress">
+          <div>Please wait...</div>
+          <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+        </div>
+      </div>
+      <div>
+        <!-- <input style="display: none" (change)="onFileChanged($event)" #fileInput  type="file" /> -->
+        <!-- <button mat-raised-button (click)="fileInput.click();">Add Image</button> -->
+        <button mat-raised-button (click)="onNoClick()">Cancel</button>
+        <button mat-raised-button color="primary" (click)="onYesClick()">Create Request</button>
+      </div>
+    </div>
+  </div>
+</div>

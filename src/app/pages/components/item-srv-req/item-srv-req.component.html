@@ -1,0 +1,68 @@
+<div fxLayout="row">
+	<div fxFlex="50%">
+		<div class="my-row">
+			<div class="my-label">Ticket Id#:</div>
+			<div>{{ item.id }}</div>
+		</div>
+		<div class="my-row">
+			<div class="my-label">Place:</div>
+			<div>{{ item.placeIdLabel }}</div>
+		</div>
+	</div>
+	<div fxFlex="50%">
+		<div class="my-row">
+			<div class="my-label">Status:</div>
+			<div class="status-{{ item.status }}">{{ item.status }}</div>
+		</div>
+		<div class="my-row" *ngIf="item.productIdLabel">
+			<div class="my-label">Product:</div>
+			<div>{{ item.productIdLabel }}</div>
+		</div>
+	</div>
+	<div fxFlex="50%">
+		<div class="my-row">
+			<div class="my-label">Created At:</div>
+			<div>{{ item.requestStartDt | date : 'dd-MMM-yyyy hh:mm a' }}</div>
+		</div>
+		<div class="my-row" *ngIf="item.firstName">
+			<div class="my-label">Contact:</div>
+			<div>{{ item.firstName }} {{ item.lastName }} | {{ item.mobile }}</div>
+		</div>
+	</div>
+</div>
+<div fxLayout="row">
+	<div fxFlex="100%" fxLayout="row wrap">
+		<div class="my-label">Description:</div>
+		<div>
+			<i>{{ item.customerProbDescr }}</i>
+		</div>
+	</div>
+</div>
+<div fxLayout="row">
+	<div fxFlex="100%" fxLayout="row wrap" style="margin-top: 0.5rem">
+		<button
+			*ngIf="showTaskToSupport && item.status === 'OPEN'"
+			(click)="talkToSupport()"
+			mat-raised-button
+			color="primary">
+			<div fxLayoutAlign="center center">
+				<mat-icon>headset_mic</mat-icon> <span style="margin-left: 0.5rem">TALK TO SUPPORT</span>
+			</div>
+		</button>
+
+		<button *ngIf="showTaskToEngg && item.status !== 'OPEN'" (click)="talkToEngg()" mat-raised-button color="primary">
+			<div fxLayoutAlign="center center">
+				<mat-icon>chat</mat-icon> <span style="margin-left: 0.5rem">TALK TO ENGINEER</span>
+			</div>
+		</button>
+
+		<!-- // survery -->
+		<div *ngIf="item.survey && item.survey.length" style="margin-top: 1rem">
+			<div *ngFor="let survey of item.survey">
+				<p>
+					Please fill <span class="hvr" (click)="openSurvey(survey)">{{ survey.title }}</span> survey.
+				</p>
+			</div>
+		</div>
+	</div>
+</div>

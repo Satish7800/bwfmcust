@@ -1,0 +1,7 @@
+<div>
+  <div class="my-row"><strong>{{item.name }}</strong></div>
+  <div class="my-row"><span>Address:{{item.address }}</span></div>
+  <div class="my-row"><span class="my-label">City: </span>{{item.city }}</div>
+  <!-- <div class="my-row"><span class="my-label">State: </span>{{item.state }}</div> -->
+  <div class="my-row" *ngIf="item.country"><span class="my-label">Country: </span>{{item.country }}</div>
+</div>

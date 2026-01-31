@@ -1,0 +1,383 @@
+@import './colors.scss';
+@import './chat.scss';
+
+html,
+body {
+	margin: 0;
+}
+
+body {
+	margin: 0;
+	font-family: Roboto, 'Helvetica Neue', sans-serif;
+	min-height: 100vh;
+	background: #e2e2e2;
+}
+
+.mat-toolbar {
+	background: $col-bar !important;
+}
+
+.mat-raised-button.mat-primary,
+.mat-fab.mat-primary,
+.mat-mini-fab.mat-primary {
+	background: $col-p !important;
+}
+
+.mat-flat-button.mat-primary {
+	background: $col-hl !important;
+}
+
+$spaceamounts: (5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 75, 100); // Adjust this to include the pixel amounts you need.
+$sides: (top, bottom, left, right); // Leave this variable alone
+
+@each $space in $spaceamounts {
+	@each $side in $sides {
+		.m#{str-slice($side, 0, 1)}#{$space} {
+			margin-#{$side}: #{$space}px !important;
+		}
+
+		.p#{str-slice($side, 0, 1)}#{$space} {
+			padding-#{$side}: #{$space}px !important;
+		}
+	}
+}
+
+$taskStatus: (
+	'CLOSED': #726962,
+	'COMPLETE': #726962,
+	'DISCREPANCY': #f23e34,
+	'HOLD': #f38a0d,
+	'INVESTIGATE': #ffa8a8,
+	'NOTIFY_CONSUMERS': #512b2a,
+	'OPEN': #f23e34,
+	'INPROGRESS': #5a9102,
+	'QUOTE': #d4aee8,
+	'REVIEW': #999999,
+	'ACCEPTED': #5a9102,
+	'ARRIVED': #2c875b,
+	'ASSIGNED': #56b0e4,
+	'CANCELED': #f23e34,
+	'COMPLETED': #726962,
+	'DISPATCHED': #085601,
+	'ENROUTE': #10898d,
+	'REJECTED': #b48442
+);
+@mixin tsk-color-pill($col) {
+	background-color: lighten($col, 30%);
+	// border: 1px solid lighten($col, 5%);
+}
+
+@each $stName, $stCol in $taskStatus {
+	.status-#{$stName} {
+		margin-right: 0.25rem;
+		border-radius: 5px;
+		padding: 0rem 1rem;
+		background-color: #bcb6b1;
+		font-size: 0.6rem;
+		@include tsk-color-pill($stCol);
+	}
+}
+
+.full-h-bg {
+	background-attachment: fixed;
+	background-size: cover;
+	background-repeat: repeat;
+	background-position: right top;
+	height: 100vh;
+}
+
+.bg-1 {
+	background-image: url('./assets/imgs/bg-g-1.jpg');
+}
+.bg-2 {
+	background-image: url('./assets/imgs/bg-g-2.jpg');
+	color: var(--primary-color);
+}
+
+.login-box {
+	display: flex;
+	justify-content: center;
+	padding: 100px 0px;
+}
+
+.plain-a {
+	text-decoration: unset !important;
+}
+
+.my-card-1 {
+	h2 {
+		margin-bottom: 0px !important;
+	}
+	h3,
+	h4 {
+		margin-top: 0.75rem !important;
+		margin-bottom: 0.5rem !important;
+		font-size: 3rem;
+	}
+}
+
+.my-card {
+	display: flex !important;
+	justify-content: flex-start;
+	align-items: center;
+	mat-card-content {
+		border-left: 1px solid #ccc;
+		padding-left: 1rem;
+		// margin-left: 1rem;
+	}
+	.mat-icon {
+		width: 4rem;
+		margin-top: -1.5rem !important;
+		// background-color: #777;
+		font-size: 3rem;
+	}
+	h2 {
+		margin-bottom: 0px !important;
+	}
+	&:hover {
+		background-color: #eee;
+		cursor: pointer;
+	}
+}
+
+.my-form {
+	min-width: 150px;
+	max-width: 500px;
+}
+
+.full-width {
+	width: 100%;
+}
+
+.txt-mute {
+	color: #ccc;
+}
+.txt-p {
+	// color: #d50006;
+	color: #777;
+}
+
+.menu-active {
+	color: $col-p !important;
+	font-weight: 500;
+}
+
+.hdr-panel-user {
+	width: 250px;
+	max-width: unset !important;
+}
+.hdr-panel-notif {
+	width: 300px;
+	max-width: unset !important;
+}
+.hdr-panel-mic {
+	width: 250px;
+	max-width: unset !important;
+}
+
+.my-container {
+	display: flex;
+	height: calc(100vh - 64px);
+	.my-sidenav {
+		background-color: white;
+		width: 300px;
+	}
+	.main-content {
+		width: 100%;
+		padding: 15px;
+	}
+}
+
+// change default card behavior
+.mat-card-header .mat-card-title {
+	margin-bottom: 0px !important;
+}
+
+.mat-card-subtitle {
+	margin-top: 0px !important;
+}
+
+.mat-card-actions,
+.mat-card-subtitle,
+.mat-card-content {
+	display: block;
+	margin-bottom: 0px !important;
+}
+
+.mat-card-header-text {
+	margin: 0px !important;
+}
+
+.ex-spacer {
+	flex: 1 1 auto;
+}
+
+.login-box-title {
+	text-align: center;
+	border-bottom: 1px dashed #ccc;
+	margin-bottom: 1rem;
+	padding-bottom: 1rem;
+}
+
+.my-row {
+	padding-top: 0.25rem;
+	padding-bottom: 0.25rem;
+	display: flex;
+	border-bottom: 1px solid #eee;
+}
+
+.my-label {
+	width: 7rem;
+	color: #888;
+}
+
+.box-tb-1 {
+	margin-top: 2rem;
+	margin-bottom: 2rem;
+}
+.box-tb-2 {
+	margin-top: 1rem;
+	margin-bottom: 1rem;
+}
+
+.icon-ppca {
+	color: #ccc;
+	font-size: 2rem;
+	padding-right: 1.5rem;
+	margin-top: -0.5rem;
+}
+
+.icon-ppca-header {
+	@extend .icon-ppca;
+	color: #aaa;
+	margin-top: 0.25rem;
+}
+
+$col-err: red;
+$col-success: green;
+$col-warn: rgb(255, 174, 0);
+.alert {
+	padding: 0.5rem;
+	border-radius: 5px 5px;
+}
+.alert-danger {
+	@extend .alert;
+	border: 1px solid lighten($col-err, 10%);
+	background-color: lighten($col-err, 40%);
+}
+
+.my-txtArea {
+	background-color: #eee !important;
+}
+
+.my-modal-footer {
+	display: flex;
+	width: 100%;
+	justify-content: space-between;
+	align-items: center;
+}
+
+@keyframes blinker {
+	80% {
+		opacity: 0.5;
+	}
+}
+
+@keyframes color-fader {
+	50% {
+		color: rgb(253, 182, 155);
+	}
+}
+@keyframes color-changer {
+	0% {
+		color: rgb(192, 12, 12);
+	}
+	25% {
+		color: rgb(255, 230, 0);
+	}
+	50% {
+		color: rgb(5, 124, 221);
+	}
+	75% {
+		color: green;
+	}
+	100% {
+		color: rgb(180, 2, 2);
+	}
+}
+
+.anim_col-wheel {
+	animation: color-changer 1s linear infinite;
+}
+
+.anim_col-pulse {
+	animation: color-fader 1s linear infinite;
+}
+
+.blink_me {
+	animation: blinker 1s linear infinite;
+}
+
+.speech-txt {
+	padding-left: 0.5rem;
+}
+.speech-txt-not-listening {
+	@extend .speech-txt;
+}
+
+.speech-txt-listening {
+	@extend .speech-txt;
+	color: red;
+}
+
+$alert-col: rgb(252, 198, 98);
+.alert-box {
+	position: relative;
+	padding: 0.5rem 0.5rem;
+	margin-bottom: 1rem;
+	border: 1px solid transparent;
+	border-radius: 3px;
+	color: #000;
+	background-color: lighten($alert-col, 10);
+	border-color: darken($alert-col, 5);
+}
+
+.mini-btn {
+	margin-left: 0.25rem;
+	cursor: pointer;
+	padding: 2px 1rem;
+	border-radius: 3px;
+	color: white;
+	background-color: green;
+	&:hover {
+		background-color: rgb(1, 168, 1);
+	}
+}
+
+.hvr {
+	color: $col-p;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.err-msg {
+	color: red;
+	background-color: rgb(252, 186, 186);
+	border: 1px solid rgb(203, 157, 157);
+	padding: 0.25rem;
+	margin-bottom: 1rem;
+	border-radius: 6px;
+}
+
+.sub-part {
+	display: flex;
+	justify-content: flex-start;
+	gap: 0.5rem;
+	.prod-index {
+		padding: 0.5rem;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		background-color: #e1fcfd;
+	}
+}

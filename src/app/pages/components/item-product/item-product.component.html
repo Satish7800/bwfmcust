@@ -1,0 +1,49 @@
+<div *ngIf="sm">
+  <div class="my-row"><div class="my-label">Product: </div><div>{{item.productIdLabel}}</div></div>
+  <div class="my-row"><div class="my-label">Brand/Model: </div><div>{{item.brand}}/{{item.modelIdLabel}}</div></div>
+  <div class="my-row"><div class="my-label">Serial No </div><div>{{item.productSerial}}</div></div>
+  <div class="my-row" style="color:red" *ngIf="item.isReturned"><div class="my-label">Returned </div><div>Yes</div></div>
+</div>
+<div *ngIf="!sm">
+  <div class="my-row"><div class="my-label">Product: </div><div>{{item.productIdLabel}}</div></div>
+  <div class="my-row"><div class="my-label">Place: </div><div>{{item.placeIdLabel}}</div></div>
+  <!-- <div class="my-row"><div class="my-label">Model: </div><div>{{item.modelIdLabel}}</div></div> -->
+  <div class="my-row"><div class="my-label">Brand: </div><div>{{item.brand}}</div></div>
+  <div class="my-row"><div class="my-label">Serial No: </div><div>{{item.productSerial}}</div></div>
+  <div class="my-row"><div class="my-label">Installed: </div><div>{{item.installedAtCustDt | date :'dd-MMM-yyyy'}}</div></div>
+  <div class="my-row"><div class="my-label">Warranty: </div><div>{{item.warrantyIdLabel}}</div></div>
+  <div class="my-row"><div class="my-label">Warrranty Start: </div><div>{{item.warrantyStartDt | date :'dd-MMM-yyyy'}}</div></div>
+  <div class="my-row"><div class="my-label">Warrranty End: </div><div>{{item.warrantyEndDt| date :'dd-MMM-yyyy'}}</div></div>
+  <div class="my-row" *ngIf="item.isReturned" style="color:red"><div class="my-label">Returned </div><div>Yes</div></div>
+  <div class="my-row" *ngIf="item.prodReturnDt"><div class="my-label">Return Date: </div><div>{{item.prodReturnDt| date :'dd-MMM-yyyy'}}</div></div>
+  <div class="my-row" *ngIf="item.isClaimRaised" style="color:red"><div class="my-label">Claim Raised </div><div>Yes</div></div>
+  <div class="my-row" *ngIf="!item.isClaimRaised" fxLayoutAlign="center center"><div (click)="raiseClaimProd.emit(item)" class="mat-raised-button mat-primary">Raise Warranty Claim on Product </div></div>
+  <!-- <pre>{{item.children | json}}</pre> -->
+  <div class="my-row" *ngIf="item.children.length!==0"><div class="my-label"><strong>Sub Parts</strong></div></div>
+  <div class="my-row" *ngIf="item.children.length!==0">
+    <div>
+      <div *ngFor="let ch of item.children; let idx=index">
+        <div>
+          <div class="sub-part">
+            <div class="prod-index">
+              #{{idx+1}}
+            </div>
+            <div>
+              <div class="my-row" ><div class="my-label">Product: </div>{{ch.name}}</div>
+              <div class="my-row" ><div class="my-label">Serial No: </div>{{ch.productSerial}}</div>
+              <div class="my-row" ><div class="my-label">Warranty: </div>{{ch.warrantyIdLabel}}</div>
+              <div class="my-row" ><div class="my-label">Warrranty Start: </div>{{ch.warrantyStartDt  | date :'dd-MMM-yyyy'}}</div>
+              <div class="my-row" ><div class="my-label">Warrranty End: </div>{{ch.warrantyEndDt  | date :'dd-MMM-yyyy'}}</div>
+              <div class="my-row" *ngIf="ch.isReturned" style="color:red"><div class="my-label">Returned </div><div>Yes</div></div>
+              <div class="my-row" *ngIf="ch.prodReturnDt"><div class="my-label">Return Date: </div><div>{{ch.prodReturnDt| date :'dd-MMM-yyyy'}}</div></div>
+              <div class="my-row" *ngIf="ch.isClaimRaised" style="color:red"><div class="my-label">Claim Raised </div><div>Yes</div></div>
+            </div>
+          </div>
+        </div>
+        <div fxLayoutAlign="center center" *ngIf="!ch.isClaimRaised">
+          <div class="mat-raised-button mat-primary" (click)="raiseClaimPart.emit(ch)">+ Raise Warranty claim on Part</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

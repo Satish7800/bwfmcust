@@ -1,0 +1,18 @@
+<div fxLayout="row" fxLayoutAlign="start center">
+  <button mat-mini-fab *ngIf="!isRecording" color="primary" (click)="startService()">
+    <mat-icon>mic</mat-icon>
+  </button>
+  <button class="anim_col-pulse" mat-mini-fab *ngIf="isRecording" color="warn" (click)="stopService()">
+    <mat-icon>settings_voice</mat-icon>
+  </button>
+  <div class="speech-txt-not-listening" *ngIf="!isRecording">
+    <div>Not Listening</div>
+    <div>Click mic button to start listening</div>
+  </div>
+
+  <div class="speech-txt-listening" *ngIf="isRecording">
+    <div>Listening...</div>
+    <div>Click mic button to stop listening</div>
+  </div>
+</div>
+<!-- <button mat-raised-button *ngIf="isRecording" color="primary" (click)="clearText()">Clear</button> -->

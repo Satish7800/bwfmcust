@@ -1,0 +1,43 @@
+<mat-card>
+    <mat-card-header>
+      <mat-card-title-group >
+        <mat-card-title>Service Requests</mat-card-title>
+        <mat-card-subtitle>My service requests</mat-card-subtitle>
+      </mat-card-title-group>
+      <div fxFlex></div>
+      <div fxLayoutAlign="center center">
+        <app-img-btn (clicked)="showAddNewReq()" txt="PRODUCT SERVICE" icon="add_circle_outline"></app-img-btn>
+        <app-img-btn (clicked)="showAddNewReqWoProd()" style="margin-left: .5rem;"  txt="SERVICE REQUEST" icon="add_circle_outline"></app-img-btn>
+      </div>
+    </mat-card-header>
+    <mat-card-content>
+    </mat-card-content>
+</mat-card>
+
+<div style="margin-top: 16px;">
+  <div *ngIf="!showAddPanel && !showAddPanelWoProd">
+    <div *ngIf="!srvReqData.hasOpenReqs">
+      <mat-card>No Open Service Requests</mat-card>
+    </div>
+    <div *ngIf="srvReqData.hasOpenReqs" fxLayout="row wrap" fxLayoutGap="16px grid">
+      <div fxFlex="100%" *ngFor="let reqItem of srvReqData.openReqs">
+        <mat-card>
+          <mat-card-content>
+            <app-item-srv-req [item]="reqItem"></app-item-srv-req>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top: 16px;" *ngIf="showAddPanel">
+    <app-service-req-form #cForm (evtDone)="onDone($event)" (evtCancel)="onCancel()"></app-service-req-form>
+  </div>
+
+  <div style="margin-top: 16px;" *ngIf="showAddPanelWoProd">
+    <app-service-req-wo-prod #cForm1 (evtDone)="onDone($event)" (evtCancel)="onCancel()"></app-service-req-wo-prod>
+  </div>
+</div>
+
+
+

@@ -1,0 +1,64 @@
+<mat-card>
+  <form [formGroup]="bwfm.FrmSvc.theForm">
+    <mat-card-header>
+      <mat-card-title-group >
+        <div fxLayout="row">
+          <mat-icon class="icon-ppca-header">business</mat-icon>
+        </div>
+        <div >
+          <mat-card-title>New Product Service Request</mat-card-title>
+          <mat-card-subtitle>Create service reqeust against/for a product</mat-card-subtitle>
+        </div>
+      </mat-card-title-group>
+      <div fxFlex></div>
+      <div>
+        <app-img-btn  (clicked)="evtCancel.emit()" txt="CANCEL" icon="close"></app-img-btn>
+      </div>
+    </mat-card-header>
+    <mat-divider style="margin-top:.5rem;"></mat-divider>
+    <mat-card-content>
+      <div style="padding-top: 2rem;" fxLayout="row wrap" fxLayoutGap="16px grid">
+        <mat-form-field fxFlex="25"><mat-label>Place</mat-label>
+          <mat-select formControlName="place" (selectionChange)="placeSelected()">
+            <mat-option *ngFor="let pFamily of pdSvc.personPlaces" [value]="pFamily">{{pFamily.placeName}}</mat-option>
+          </mat-select>
+        </mat-form-field>
+        <div fxFlex="75">
+          <div *ngIf="err.hasErr" class="alert-danger">{{err.msg}}</div>
+        </div>
+
+        <div *ngIf="!selectedPlace" fxFlex="100">
+          <mat-card class="alert-danger">Please select place where you want to create the request.</mat-card>
+        </div>
+
+        <mat-card style="width: 100%; margin-bottom: 1rem;" *ngIf="selectedPlace">
+          <mat-card-content style="margin:1rem">
+            <div fxLayout="row wrap" fxLayoutGap="16px grid" style="width: 100%;">
+              <div fxFlex="50">
+                <h1>Products</h1>
+                <div *ngFor="let pItem of prods">
+                  <div style="margin-bottom: 1rem;"></div>
+                  <app-item-product [sm]="true" [item]="pItem"></app-item-product>
+                  <div style="margin-bottom: 1rem;"></div>
+                  <app-img-btn  (clicked)="newSrvReq(pItem)" txt="NEW SERVICE REQUEST" icon="add_circle_outline"></app-img-btn>
+                </div>
+              </div>
+              <div fxFlex="25">
+                <h1>Contacts</h1>
+                <div *ngFor="let cItem of contacts">
+                  <app-item-contact [item]="cItem"></app-item-contact>
+                </div>
+              </div>
+              <div fxFlex="25">
+                <h1>Addresses</h1>
+                <div *ngFor="let aItem of addresses">
+                  <app-item-address [item]="aItem"></app-item-address>
+                </div>
+              </div>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </mat-card-content>
+  </form>
+</mat-card>

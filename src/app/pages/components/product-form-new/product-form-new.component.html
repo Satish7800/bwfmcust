@@ -1,0 +1,72 @@
+<mat-card>
+	<form [formGroup]="bwfm.FrmSvc.theForm">
+		<mat-card-header>
+			<mat-card-title-group>
+				<div fxLayout="row">
+					<mat-icon class="icon-ppca-header">qr_code</mat-icon>
+				</div>
+				<div>
+					<mat-card-title>Register Product</mat-card-title>
+					<mat-card-subtitle>Register your product</mat-card-subtitle>
+				</div>
+			</mat-card-title-group>
+			<div fxFlex></div>
+		</mat-card-header>
+		<mat-divider style="margin-top: 0.5rem"></mat-divider>
+
+		<mat-card-content>
+			<div style="padding-top: 2rem" fxLayout="row wrap" fxLayoutGap="16px grid">
+				<mat-form-field fxFlex="25"
+					><mat-label>Place</mat-label>
+					<mat-select formControlName="place">
+						<mat-option *ngFor="let itm of pdSvc.places" [value]="itm">{{ itm.placeName }}</mat-option>
+					</mat-select>
+				</mat-form-field>
+
+				<!-- <mat-form-field fxFlex="25"><mat-label>Product Type</mat-label>
+          <mat-select formControlName="productFamily">
+            <mat-option *ngFor="let itm of prodSvc.productFamilyToRegister" [value]="itm">{{itm}}</mat-option>
+          </mat-select>
+        </mat-form-field> -->
+
+				<mat-form-field fxFlex="50"
+					><mat-label>Product</mat-label>
+					<mat-select formControlName="product">
+						<mat-option *ngFor="let itm of prodMgr.prodList" [value]="itm">{{ itm.name }}</mat-option>
+					</mat-select>
+				</mat-form-field>
+
+				<mat-form-field fxFlex="25"
+					><mat-label>Serial No (IMEI/MEID)</mat-label>
+					<input matInput formControlName="serialNo" />
+				</mat-form-field>
+
+				<div fxFlex="25">
+					<a href="/assets/imgs/prod/serial-number.jpeg" target="_blank" fxLayout="row wrap">
+						<img width="70" src="/assets/imgs/prod/serial-number.jpeg" alt="where is serial id" />
+						<div style="margin-left: 1rem">Look at the back of the product <br />Serial No is engraved there</div>
+					</a>
+				</div>
+
+				<!-- <div fxFlex="25">
+          <input style="display: none" (change)="onFileChanged($event)" #fileInput  type="file" />
+          <button mat-raised-button color="primary" (click)="fileInput.click();">Upload Product Image</button>
+        </div>
+
+        <div fxFlex="25">
+          <a *ngIf="uploadedImage" [href]="uploadedImage.s3Url" target="_blank">
+            <img width="70" height="70" [src]="uploadedImage.s3Url" alt="Uploaded Image" />
+          </a>
+        </div> -->
+			</div>
+		</mat-card-content>
+		<mat-card-actions align="start">
+			<div fxLayout="row">
+				<button (click)="prodMgr.registerProd()" mat-raised-button color="primary">
+					<div fxLayoutAlign="center center"><mat-icon>save</mat-icon> REGISTER PRODUCT</div>
+				</button>
+				<button (click)="calcelOp()" mat-stroked-button>CANCEL</button>
+			</div>
+		</mat-card-actions>
+	</form>
+</mat-card>

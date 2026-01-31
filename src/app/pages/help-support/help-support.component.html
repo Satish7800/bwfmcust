@@ -1,0 +1,118 @@
+<!-- <div  fxLayout="row wrap" fxLayoutGap="16px grid">
+  <div fxFlex="25%">
+    <mat-card>
+      <mat-card-content>
+        <mat-icon>mic</mat-icon>
+        <h2>Speak to resolve</h2>
+        <p>Tell us your problem</p>
+      </mat-card-content>
+    </mat-card>
+  </div>
+  <div fxFlex="25%">
+    <mat-card>
+      <mat-card-content>
+        <mat-icon>whatsapp</mat-icon>
+        <h2>WhatsApp</h2>
+        <p>Send Whatsapp message</p>
+      </mat-card-content>
+    </mat-card>
+  </div>
+  <div fxFlex="25%">
+    <mat-card>
+      <mat-card-content>
+        <mat-icon>headset_mic</mat-icon>
+        <h2>Telephone</h2>
+        <p>Talk to the customer care</p>
+      </mat-card-content>
+    </mat-card>
+  </div>
+  <div fxFlex="25%">
+    <mat-card>
+      <mat-card-content>
+        <mat-icon>question_answer</mat-icon>
+        <h2>Chat</h2>
+        <p>Chat with customer support</p>
+      </mat-card-content>
+    </mat-card>
+  </div>
+  <div fxFlex="25%">
+    <mat-card>
+      <mat-card-content>
+        <mat-icon>mark_email_unread</mat-icon>
+        <h2>Email</h2>
+        <p>Email to customer care</p>
+      </mat-card-content>
+    </mat-card>
+  </div>
+  <div fxFlex="50%">
+    <mat-card >
+      <mat-card-content>
+        <mat-icon>record_voice_over</mat-icon>
+        <h2>Escalate to Management</h2>
+        <p>If you are not satisfied with the service, you can raise your concern to the top management</p>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div> -->
+
+<div style="margin-top: 16px;">
+  <div  fxLayout="row wrap" fxLayoutGap="16px grid">
+    <div fxFlex="25%" fxFlex.lt-md="50%" fxFlex.lt-sm="100%">
+      <mat-card class="my-card" routerLink="/home/speak">
+        <mat-icon class="icon-ppca">mic_none</mat-icon>
+        <mat-card-content>
+          <h2>Speak to resolve</h2>
+          <p>Tell us your problem</p>
+        </mat-card-content>
+      </mat-card>
+    </div>
+    <div fxFlex="25%" fxFlex.lt-md="50%" fxFlex.lt-sm="100%">
+      <a class="plain-a" target="_blank" href="https://wa.me/{{appSvc.WhatsAppNumber}}/?text=HelloSantosh">
+        <mat-card  class="my-card" >
+          <mat-icon style="color: green;">whatsapp</mat-icon>
+          <mat-card-content>
+            <h2>WhatsApp</h2>
+            <p>Send Whatsapp message</p>
+          </mat-card-content>
+        </mat-card>
+      </a>
+    </div>
+    <div fxFlex="25%" fxFlex.lt-md="50%" fxFlex.lt-sm="100%">
+      <mat-card class="my-card">
+        <mat-icon  style="color: gray;">headset_mic</mat-icon>
+        <mat-card-content>
+          <h2>Telephone</h2>
+          <p>Talk to the customer care</p>
+        </mat-card-content>
+      </mat-card>
+    </div>
+    <div fxFlex="25%" fxFlex.lt-md="50%" fxFlex.lt-sm="100%">
+      <mat-card class="my-card">
+        <mat-icon  style="color: rgb(50, 119, 248);">question_answer</mat-icon>
+        <mat-card-content>
+          <h2>Chat</h2>
+          <p>Chat with customer support</p>
+        </mat-card-content>
+      </mat-card>
+    </div>
+    <div fxFlex="25%" fxFlex.lt-md="50%" fxFlex.lt-sm="100%">
+      <mat-card class="my-card">
+        <mat-icon  style="color: orange;">mark_email_unread</mat-icon>
+        <mat-card-content>
+          <h2>Email</h2>
+          <p>Email to customer care</p>
+        </mat-card-content>
+      </mat-card>
+    </div>
+    <div fxFlex="50%" fxFlex.lt-md="50%" fxFlex.lt-sm="100%">
+      <mat-card class="my-card">
+        <mat-icon style="color: rgb(39, 145, 187);">record_voice_over</mat-icon>
+        <mat-card-content>
+          <h2>Escalate</h2>
+          <p>Raise your concern to the top management</p>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</div>
+

@@ -1,0 +1,20 @@
+<mat-card>
+    <mat-card-header>
+      <mat-card-title-group >
+        <mat-card-title>Chat Technician</mat-card-title>
+        <mat-card-subtitle>Chat with Technician</mat-card-subtitle>
+      </mat-card-title-group>
+      <div fxFlex></div>
+      <div fxLayoutAlign="center center">
+        <button (click)="refresh()" mat-raised-button color="primary">
+          <div fxLayoutAlign="center center">
+            <mat-icon>refresh</mat-icon> Refresh
+          </div>
+        </button>
+      </div>
+    </mat-card-header>
+    <mat-divider></mat-divider>
+    <mat-card-content>
+        <app-chat-core [chat]="chat" [msgList]="msgList"></app-chat-core>
+    </mat-card-content>
+</mat-card>
